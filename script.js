@@ -47,9 +47,11 @@ async function loadReviews() {
     const data = await response.json();
     showReviews(data);
     console.log(data);
+  
     return data;
   } catch (error) {
     console.log(error);
+    showMessage("Error loading reviews", "error");
   }
 }
 
@@ -90,6 +92,7 @@ async function startReviews() {
   reviewsBox.innerHTML = "loading reviews...";
 }
 
+startReviews();
 
 // ---------------------------------------------------------------
 // STEP 3: POST one new review
@@ -101,6 +104,7 @@ async function sendReview(review) {
       method: "POST",
       body: JSON.stringify(review)
     });
+    showMessage("Thanks for your review!", "success");
     form.reset();
     console.log("Review sent:", review);
     return await response.json();

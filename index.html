@@ -24,11 +24,11 @@
       <h2 id="form-title">Leave a review</h2>
 
       <form id="review-form" novalidate>
-        <label for="name">Your name</label>
-        <input type="text" id="name" name = "name"maxlength="40" autocomplete="given-name">
+        <label for="name" required>Your name</label>
+        <input type="text" id="name" name = "name"maxlength="40" autocomplete="given-name" required>
 
         <label for="rating" name="rating">Rating</label>
-        <select id="rating" name="rating">
+        <select id="rating" name="rating" required>
           <option value="">Choose…</option>
           <option value="5">★★★★★  5, Loved it</option>
           <option value="4">★★★★  4, Really good</option>
