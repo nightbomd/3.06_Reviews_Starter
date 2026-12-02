@@ -61,16 +61,19 @@ loadReviews();
 //   async function startReviews()
 // ---------------------------------------------------------------
 function showReviews(reviews) {
+  if (reviewsBox.innerHTML === " ") {
+    document.getElementById("message").textContent = "no reviews yet";
+  }
   if (reviews.length === 0) {
     summary.textContent = "";
     reviewsBox.textContent = "no reviews yet";
   }
   let total = 0;
-  
+
   reviews.forEach(r => {
     total += r.rating;
   })
-  const average = ( total / reviews.length).toFixed(1);
+  const average = (total / reviews.length).toFixed(1);
   console.log(average)
   summary.textContent = `${average} out of ${reviews.length} reviews`
   reviewsBox.innerHTML = reviews.map(r => {
@@ -83,6 +86,9 @@ function showReviews(reviews) {
    `
   }).join(" ");
 }
+async function startReviews() {
+  reviewsBox.innerHTML = "loading reviews...";
+}
 
 
 // ---------------------------------------------------------------
@@ -90,12 +96,19 @@ function showReviews(reviews) {
 //   async function sendReview(review)
 // ---------------------------------------------------------------
 async function sendReview(review) {
-  const response = await fetch(API, {
-    method: "POST",
-    body: JSON.stringify(review)
-  });
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      body: JSON.stringify(review)
+    });
+    form.reset();
+    console.log("Review sent:", review);
+    return await response.json();
+  }
+  catch (error) {
+    console.log(error);
+  }
 
-  return await response.json();
 }
 
 
@@ -104,8 +117,22 @@ async function sendReview(review) {
 //   async function postReview(event)
 // ---------------------------------------------------------------
 async function postReview(event) {
+  event.preventDefault();
 
-};
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData);
+
+  const review = {
+    name: data.name,
+    rating: parseInt(data.rating),
+    comment: data.comment
+  };
+
+  await sendReview(review);
+}
+
+form.addEventListener("submit", postReview);
+
 
 // ---------------------------------------------------------------
 // Start it up (uncomment as we finish each step)
